@@ -2,6 +2,7 @@
    INTERACTIVE PORTFOLIO & MINIMALIST CV CONTROLLER
    ========================================================================== */
 (function () {
+  if (typeof window === "undefined" || typeof document === "undefined") return;
   var D = window.PORTFOLIO_DATA;
   if (!D) return;
 

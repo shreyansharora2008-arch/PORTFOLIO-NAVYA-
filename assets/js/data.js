@@ -1,5 +1,6 @@
 /* Structured portfolio & CV data */
-window.PORTFOLIO_DATA = {
+(function (root) {
+  var PORTFOLIO_DATA = {
   profile: {
     name: "Gollavilli Navya Sri Annapurna",
     monogram: "GN",
@@ -426,4 +427,12 @@ window.PORTFOLIO_DATA = {
       ]
     }
   ]
-};
+  };
+
+  if (typeof root !== "undefined") {
+    root.PORTFOLIO_DATA = PORTFOLIO_DATA;
+  }
+  if (typeof module !== "undefined" && module.exports) {
+    module.exports = PORTFOLIO_DATA;
+  }
+})(typeof window !== "undefined" ? window : (typeof globalThis !== "undefined" ? globalThis : undefined));

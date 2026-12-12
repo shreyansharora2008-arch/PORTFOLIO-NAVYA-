@@ -2,7 +2,7 @@ const http = require("node:http");
 const fs = require("node:fs");
 const path = require("node:path");
 
-const ROOT = __dirname;
+const ROOT = path.resolve(__dirname, "..");
 const PORT = Number(process.env.PORT) || 4173;
 
 const MIME = {

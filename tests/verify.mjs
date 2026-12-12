@@ -4,11 +4,25 @@ import fs from "node:fs";
 import path from "node:path";
 import vm from "node:vm";
 import http from "node:http";
+import { execFileSync } from "node:child_process";
 import { createRequire } from "node:module";
 
 const require = createRequire(import.meta.url);
 const ROOT = path.resolve(import.meta.dirname, "..");
-const { createServer } = require(path.join(ROOT, "server.js"));
+const { createServer } = require(path.join(ROOT, "scripts", "dev-server.cjs"));
+
+test("Vercel static configuration and absence of root Node entrypoints", () => {
+  for (const forbidden of ["app.js", "server.js", "index.js"]) {
+    assert.equal(
+      fs.existsSync(path.join(ROOT, forbidden)),
+      false,
+      `Root file ${forbidden} must not exist so Vercel does not misclassify static site as a serverless function`
+    );
+  }
+  const vercelCfg = JSON.parse(fs.readFileSync(path.join(ROOT, "vercel.json"), "utf8"));
+  assert.equal(vercelCfg.outputDirectory, "dist");
+  assert.equal(vercelCfg.buildCommand, "npm run build");
+});
 
 test("HTML references all required assets, RYTHM heading, and 3D People deck containers", () => {
   const html = fs.readFileSync(path.join(ROOT, "index.html"), "utf8");
@@ -42,17 +56,47 @@ test("HTML references all required assets, RYTHM heading, and 3D People deck con
   }
   assert.ok(html.includes("<h2>RYTHM</h2>"), "Section 01 heading should be RYTHM");
   assert.ok(!html.includes("<h2>MOVEMENT</h2>"), "Word MOVEMENT should be replaced with RYTHM");
+  assert.ok(html.includes('src="assets/js/data.js"'));
+  assert.ok(html.includes('src="assets/js/scene3d.js"'));
+  assert.ok(html.includes('src="assets/js/app.js"'));
 });
 
-test("All JS files compile without syntax errors", () => {
-  for (const file of ["data.js", "scene3d.js", "app.js", "server.js"]) {
+test("All JS files compile and safely guard against Node/SSR execution (no window is not defined)", () => {
+  const browserFiles = [
+    "assets/js/data.js",
+    "assets/js/scene3d.js",
+    "assets/js/app.js"
+  ];
+  for (const file of [...browserFiles, "scripts/dev-server.cjs", "scripts/build.cjs"]) {
     const code = fs.readFileSync(path.join(ROOT, file), "utf8");
     assert.doesNotThrow(() => new vm.Script(code, { filename: file }), `Syntax error in ${file}`);
+  }
+
+  // Evaluate browser scripts in bare Node-like sandbox where window/document are undefined
+  for (const file of browserFiles) {
+    const code = fs.readFileSync(path.join(ROOT, file), "utf8");
+    assert.doesNotThrow(
+      () => vm.runInNewContext(code, { globalThis: {}, console, module: { exports: {} } }),
+      `${file} must not throw when window/document are undefined`
+    );
+  }
+});
+
+test("Production build script generates valid dist/ output", () => {
+  execFileSync(process.execPath, [path.join(ROOT, "scripts", "build.cjs")], { stdio: "pipe" });
+  for (const rel of [
+    "dist/index.html",
+    "dist/styles.css",
+    "dist/assets/js/data.js",
+    "dist/assets/js/scene3d.js",
+    "dist/assets/js/app.js"
+  ]) {
+    assert.ok(fs.existsSync(path.join(ROOT, rel)), `Missing built file: ${rel}`);
   }
 });
 
 test("PORTFOLIO_DATA has exact 7-role circular sequence and full 31-skill / 31-link web chart", () => {
-  const code = fs.readFileSync(path.join(ROOT, "data.js"), "utf8");
+  const code = fs.readFileSync(path.join(ROOT, "assets", "js", "data.js"), "utf8");
   const sandbox = { window: {} };
   vm.runInNewContext(code, sandbox);
   const D = sandbox.window.PORTFOLIO_DATA;
@@ -60,7 +104,6 @@ test("PORTFOLIO_DATA has exact 7-role circular sequence and full 31-skill / 31-l
   assert.ok(D, "PORTFOLIO_DATA should be attached to window");
   assert.equal(D.profile.name, "Gollavilli Navya Sri Annapurna");
 
-  // Exact 7-role circular sequence
   const expectedShorts = [
     "ClassRep",
     "Sports Club",
@@ -72,7 +115,6 @@ test("PORTFOLIO_DATA has exact 7-role circular sequence and full 31-skill / 31-l
   ];
   assert.deepEqual(Array.from(D.roles, (r) => r.short), expectedShorts);
 
-  // Exact 31 skills (12 T1 + 8 T2 + 6 T3 + 5 T4) and 31 links from original HTML
   assert.equal(D.skills.length, 31);
   assert.equal(D.skills.filter((s) => s.tier === 1).length, 12);
   assert.equal(D.skills.filter((s) => s.tier === 2).length, 8);
@@ -111,7 +153,7 @@ test("Static server serves all portfolio files with proper status and MIME types
     assert.equal(css.status, 200);
     assert.match(css.headers["content-type"], /text\/css/);
 
-    const js = await fetchLocal("/app.js");
+    const js = await fetchLocal("/assets/js/app.js");
     assert.equal(js.status, 200);
     assert.match(js.headers["content-type"], /javascript/);
 
@@ -213,8 +255,8 @@ test("app.js renders 3D role circle, 26-node constellation, and interactive CV",
   };
   sandbox.window.PORTFOLIO_DATA = null;
 
-  vm.runInNewContext(fs.readFileSync(path.join(ROOT, "data.js"), "utf8"), sandbox);
-  vm.runInNewContext(fs.readFileSync(path.join(ROOT, "app.js"), "utf8"), sandbox);
+  vm.runInNewContext(fs.readFileSync(path.join(ROOT, "assets", "js", "data.js"), "utf8"), sandbox);
+  vm.runInNewContext(fs.readFileSync(path.join(ROOT, "assets", "js", "app.js"), "utf8"), sandbox);
 
   assert.ok(byId.orgMap.innerHTML.includes("orbitSpinGroup"), "Rotatable orbit group rendered");
   assert.ok(byId.roleDeck.innerHTML.includes("Class Representative"), "All 7 role cards rendered into 3D deck");

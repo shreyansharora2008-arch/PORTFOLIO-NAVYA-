@@ -3,7 +3,8 @@
   "version": "1.0.0",
   "description": "Minimalist 3D interactive portfolio and CV for Gollavilli Navya Sri Annapurna",
   "scripts": {
-    "start": "node server.js",
+    "build": "node scripts/build.cjs",
+    "start": "node scripts/dev-server.cjs",
     "test": "node --test tests/verify.mjs"
   }
 }

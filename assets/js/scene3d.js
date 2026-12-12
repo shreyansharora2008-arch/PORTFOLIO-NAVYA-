@@ -2,6 +2,7 @@
    3D SCROLL ENGINE & INTERACTIVE DEPTH PERSPECTIVE
    ========================================================================== */
 (function () {
+  if (typeof window === "undefined" || typeof document === "undefined") return;
   var reducedMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   var canvas = document.getElementById("stage3d");
   var depthFill = document.getElementById("depthFill");
