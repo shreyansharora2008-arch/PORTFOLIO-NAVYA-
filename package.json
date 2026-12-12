@@ -1,0 +1,9 @@
+{
+  "name": "navya-portfolio-3d",
+  "version": "1.0.0",
+  "description": "Minimalist 3D interactive portfolio and CV for Gollavilli Navya Sri Annapurna",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test tests/verify.mjs"
+  }
+}
