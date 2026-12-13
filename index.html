@@ -11,6 +11,9 @@
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
+  <!-- Subtle Scroll-Driven 3D Geometric Backdrop -->
+  <canvas id="bgPrism3d" aria-hidden="true"></canvas>
+
   <!-- Minimal Sticky Header -->
   <header class="site-header">
     <div class="brand">
@@ -20,16 +23,20 @@
     <div class="header-actions">
       <button id="themeToggle" class="pill-btn" aria-pressed="false" aria-label="Toggle color theme">Dark</button>
     </div>
+    <div class="header-progress" id="scrollProgress" aria-hidden="true"></div>
   </header>
 
   <main class="workspace-shell">
     <div class="container">
       <!-- Crisp Top Identity Header -->
-      <section class="identity-bar" aria-label="Candidate overview">
+      <section class="identity-bar scroll-3d-item" aria-label="Candidate overview">
         <div class="identity-left">
           <span class="target-pill">Application · MUN USG Delegate Affairs</span>
-          <h1 class="candidate-name">GOLLAVILLI NAVYA SRI <span class="accent">ANNAPURNA</span></h1>
-          <p class="candidate-pitch">
+          <h1 class="candidate-name">
+            <span class="line-mask"><span class="line-word">GOLLAVILLI NAVYA SRI</span></span>
+            <span class="line-mask"><span class="line-word accent kinetic-accent">ANNAPURNA</span></span>
+          </h1>
+          <p class="candidate-pitch kinetic-sub">
             BBA (2026–2028) · Universal AI University — Organised communicator and event coordinator with direct experience in registration forms, correspondence, scheduling, and participant operations.
           </p>
         </div>

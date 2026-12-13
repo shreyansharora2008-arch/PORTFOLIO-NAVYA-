@@ -1,29 +1,213 @@
 /* ==========================================================================
-   SUBTLE 3D CARD TILT (LOW COGNITIVE LOAD)
+   3D SCROLL ANIMATIONS, DEPTH PARALLAX & SUBTLE PRISM BACKDROP
    ========================================================================== */
 (function () {
   if (typeof window === "undefined" || typeof document === "undefined") return;
   var reducedMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  if (reducedMotion) return;
 
-  document.addEventListener("pointermove", function (e) {
-    var card = e.target.closest(".card-3d");
-    if (!card) return;
-    var rect = card.getBoundingClientRect();
-    var px = (e.clientX - rect.left) / Math.max(1, rect.width) - 0.5;
-    var py = (e.clientY - rect.top) / Math.max(1, rect.height) - 0.5;
-    card.style.setProperty("--rx", (-py * 5).toFixed(2) + "deg");
-    card.style.setProperty("--ry", (px * 6).toFixed(2) + "deg");
-    card.style.setProperty("--tz", "8px");
-  }, { passive: true });
+  var scrollProgressEl = document.getElementById("scrollProgress");
+  var canvas = document.getElementById("bgPrism3d");
 
-  document.addEventListener("pointerout", function (e) {
-    var card = e.target.closest(".card-3d");
-    if (!card) return;
-    if (!card.contains(e.relatedTarget)) {
-      card.style.setProperty("--rx", "0deg");
-      card.style.setProperty("--ry", "0deg");
-      card.style.setProperty("--tz", "0px");
+  var state = {
+    scrollProgress: 0,
+    targetScroll: 0,
+    mouseX: 0,
+    mouseY: 0,
+    targetMouseX: 0,
+    targetMouseY: 0
+  };
+
+  function updateScrollState() {
+    var doc = document.documentElement;
+    var maxScroll = Math.max(1, doc.scrollHeight - window.innerHeight);
+    state.targetScroll = Math.min(1, Math.max(0, window.scrollY / maxScroll));
+
+    if (scrollProgressEl) {
+      scrollProgressEl.style.width = (state.targetScroll * 100).toFixed(1) + "%";
     }
-  });
+
+    if (reducedMotion) return;
+
+    // Continuous 3D scroll parallax on visible .scroll-3d-item cards
+    var vh = Math.max(1, window.innerHeight);
+    var items = document.querySelectorAll(".scroll-3d-item.is-visible");
+    items.forEach(function (el) {
+      if (el.closest("[hidden]")) return;
+      var rect = el.getBoundingClientRect();
+      var centerOffset = (rect.top + rect.height * 0.5 - vh * 0.5) / vh;
+      var clamped = Math.max(-1, Math.min(1, centerOffset));
+      el.style.setProperty("--scroll-rx", (-clamped * 4.5).toFixed(2) + "deg");
+      el.style.setProperty("--scroll-ty", (clamped * 10).toFixed(1) + "px");
+    });
+  }
+
+  // Reveal .scroll-3d-item elements in the active view
+  function refreshScroll3D() {
+    var items = document.querySelectorAll(".scroll-3d-item");
+    if (reducedMotion || !("IntersectionObserver" in window)) {
+      items.forEach(function (el) { el.classList.add("is-visible"); });
+      return;
+    }
+
+    var obs = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("is-visible");
+          obs.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.05, rootMargin: "0px 0px -20px 0px" });
+
+    items.forEach(function (el) {
+      if (el.closest("[hidden]")) {
+        el.classList.remove("is-visible");
+        return;
+      }
+      el.classList.remove("is-visible");
+      obs.observe(el);
+    });
+
+    // Guarantee items currently in viewport animate cleanly right away
+    requestAnimationFrame(function () {
+      updateScrollState();
+    });
+  }
+
+  window.refreshScroll3D = refreshScroll3D;
+
+  // Interactive 3D Card Tilt + Radial Sheen
+  function initCardTilt() {
+    if (reducedMotion) return;
+
+    document.addEventListener("pointermove", function (e) {
+      state.targetMouseX = (e.clientX / Math.max(1, window.innerWidth) - 0.5) * 2;
+      state.targetMouseY = (e.clientY / Math.max(1, window.innerHeight) - 0.5) * 2;
+
+      var card = e.target.closest(".card-3d");
+      if (!card) return;
+      var rect = card.getBoundingClientRect();
+      var px = (e.clientX - rect.left) / Math.max(1, rect.width) - 0.5;
+      var py = (e.clientY - rect.top) / Math.max(1, rect.height) - 0.5;
+      card.style.setProperty("--rx", (-py * 6).toFixed(2) + "deg");
+      card.style.setProperty("--ry", (px * 7).toFixed(2) + "deg");
+      card.style.setProperty("--tz", "10px");
+      card.style.setProperty("--mx", (((px + 0.5) * 100)).toFixed(1) + "%");
+      card.style.setProperty("--my", (((py + 0.5) * 100)).toFixed(1) + "%");
+    }, { passive: true });
+
+    document.addEventListener("pointerout", function (e) {
+      var card = e.target.closest(".card-3d");
+      if (!card) return;
+      if (!card.contains(e.relatedTarget)) {
+        card.style.setProperty("--rx", "0deg");
+        card.style.setProperty("--ry", "0deg");
+        card.style.setProperty("--tz", "0px");
+      }
+    });
+  }
+
+  // Minimalist 3D Wireframe Prism driven by Scroll + Pointer
+  function startPrism3D() {
+    if (!canvas || reducedMotion) return;
+    var ctx = canvas.getContext("2d");
+    if (!ctx) return;
+
+    var verts = [
+      [1, 0, 0], [-1, 0, 0],
+      [0, 1.15, 0], [0, -1.15, 0],
+      [0, 0, 1], [0, 0, -1]
+    ];
+    var edges = [
+      [0, 2], [0, 3], [0, 4], [0, 5],
+      [1, 2], [1, 3], [1, 4], [1, 5],
+      [2, 4], [4, 3], [3, 5], [5, 2]
+    ];
+
+    var width = 0, height = 0;
+    function resize() {
+      var dpr = Math.min(window.devicePixelRatio || 1, 2);
+      width = window.innerWidth;
+      height = window.innerHeight;
+      canvas.width = Math.floor(width * dpr);
+      canvas.height = Math.floor(height * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+    resize();
+    window.addEventListener("resize", resize);
+
+    function rotate(p, rx, ry, rz) {
+      var x = p[0], y = p[1], z = p[2];
+      var cx = Math.cos(rx), sx = Math.sin(rx);
+      var y1 = y * cx - z * sx, z1 = y * sx + z * cx;
+      var cy = Math.cos(ry), sy = Math.sin(ry);
+      var x2 = x * cy + z1 * sy, z2 = -x * sy + z1 * cy;
+      var cz = Math.cos(rz), sz = Math.sin(rz);
+      return [x2 * cz - y1 * sz, x2 * sz + y1 * cz, z2];
+    }
+
+    var t = 0;
+    function frame() {
+      t += 0.005;
+      state.scrollProgress += (state.targetScroll - state.scrollProgress) * 0.08;
+      state.mouseX += (state.targetMouseX - state.mouseX) * 0.06;
+      state.mouseY += (state.targetMouseY - state.mouseY) * 0.06;
+
+      ctx.clearRect(0, 0, width, height);
+
+      var dark = document.documentElement.getAttribute("data-theme") === "dark";
+      var lineCol = dark ? "rgba(244, 242, 237, 0.14)" : "rgba(11, 11, 11, 0.11)";
+      var accentCol = "rgba(228, 37, 27, 0.34)";
+
+      var sp = state.scrollProgress;
+      var cx = width * 0.86 + state.mouseX * 18;
+      var cy = height * (0.28 + sp * 0.36) + state.mouseY * 14;
+      var scale = Math.min(width, height) * 0.16;
+      var fov = 4.2;
+
+      var rx = sp * Math.PI * 2.4 + t * 0.45 + state.mouseY * 0.35;
+      var ry = sp * Math.PI * 3.2 + t * 0.65 + state.mouseX * 0.4;
+      var rz = sp * Math.PI * 0.8;
+
+      var projected = verts.map(function (v) {
+        var r = rotate(v, rx, ry, rz);
+        var p = fov / Math.max(0.9, fov + r[2]);
+        return { x: cx + r[0] * scale * p, y: cy + r[1] * scale * p };
+      });
+
+      ctx.lineWidth = 1.2;
+      edges.forEach(function (edge, idx) {
+        ctx.beginPath();
+        ctx.moveTo(projected[edge[0]].x, projected[edge[0]].y);
+        ctx.lineTo(projected[edge[1]].x, projected[edge[1]].y);
+        ctx.strokeStyle = idx % 3 === 0 ? accentCol : lineCol;
+        ctx.stroke();
+      });
+
+      // Subtle outer orbital ring
+      ctx.beginPath();
+      for (var k = 0; k <= 48; k++) {
+        var a = (k / 48) * Math.PI * 2;
+        var rp = rotate([Math.cos(a) * 1.4, Math.sin(a) * 1.4, 0], rx * 0.6 + 0.9, ry * 0.5, rz);
+        var pr = fov / Math.max(0.9, fov + rp[2]);
+        var px = cx + rp[0] * scale * pr;
+        var py = cy + rp[1] * scale * pr;
+        if (k === 0) ctx.moveTo(px, py);
+        else ctx.lineTo(px, py);
+      }
+      ctx.strokeStyle = lineCol;
+      ctx.lineWidth = 0.9;
+      ctx.stroke();
+
+      requestAnimationFrame(frame);
+    }
+
+    requestAnimationFrame(frame);
+  }
+
+  window.addEventListener("scroll", updateScrollState, { passive: true });
+  window.addEventListener("resize", updateScrollState);
+
+  initCardTilt();
+  refreshScroll3D();
+  startPrism3D();
 })();

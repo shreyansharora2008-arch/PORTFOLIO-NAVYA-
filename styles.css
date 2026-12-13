@@ -46,6 +46,22 @@ body {
   transition: background-color 0.3s var(--ease-out), color 0.3s var(--ease-out);
 }
 
+/* Subtle 3D Geometric Backdrop */
+#bgPrism3d {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0.45;
+}
+
+.site-header, .workspace-shell, .site-footer {
+  position: relative;
+  z-index: 2;
+}
+
 h1, h2, h3, .brand-mark {
   font-family: var(--font-display);
   font-weight: 900;
@@ -95,6 +111,16 @@ a {
   backdrop-filter: blur(10px);
   -webkit-backdrop-filter: blur(10px);
   border-bottom: 1px solid var(--line);
+}
+
+.header-progress {
+  position: absolute;
+  left: 0;
+  bottom: -1px;
+  height: 2px;
+  width: 0%;
+  background: var(--accent);
+  transition: width 0.08s linear;
 }
 
 .brand {
@@ -182,6 +208,8 @@ a {
 
 .target-pill {
   display: inline-block;
+  position: relative;
+  overflow: hidden;
   font-size: 0.68rem;
   font-weight: 700;
   letter-spacing: 0.14em;
@@ -192,9 +220,74 @@ a {
   margin-bottom: 10px;
 }
 
+.target-pill::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(110deg, transparent 25%, rgba(228, 37, 27, 0.45) 50%, transparent 75%);
+  transform: translateX(-120%);
+  animation: pillSweep 3.8s ease-in-out infinite;
+}
+
+@keyframes pillSweep {
+  0%, 55% { transform: translateX(-120%); }
+  100% { transform: translateX(130%); }
+}
+
 .candidate-name {
   font-size: clamp(1.9rem, 4.2vw, 3.3rem);
   text-transform: uppercase;
+  perspective: 900px;
+}
+
+.line-mask {
+  display: block;
+  overflow: hidden;
+  padding-bottom: 4px;
+}
+
+.line-word {
+  display: inline-block;
+  transform-origin: center bottom;
+  animation: textRise3D 0.85s var(--ease-out) both;
+}
+
+.line-mask:nth-child(2) .line-word {
+  animation-delay: 0.12s;
+}
+
+@keyframes textRise3D {
+  from {
+    opacity: 0;
+    letter-spacing: 0.04em;
+    transform: translate3d(0, 110%, -40px) rotateX(-28deg);
+  }
+  to {
+    opacity: 1;
+    letter-spacing: -0.025em;
+    transform: translate3d(0, 0, 0) rotateX(0deg);
+  }
+}
+
+.kinetic-accent {
+  position: relative;
+}
+
+.kinetic-accent::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 3px;
+  background: var(--accent);
+  transform-origin: left;
+  transform: scaleX(0);
+  animation: accentUnderline 0.75s 0.45s var(--ease-out) forwards;
+}
+
+@keyframes accentUnderline {
+  to { transform: scaleX(1); }
 }
 
 .candidate-pitch {
@@ -202,6 +295,21 @@ a {
   font-size: 0.96rem;
   color: var(--muted);
   max-width: 62ch;
+}
+
+.kinetic-sub {
+  animation: subSettle 0.8s 0.25s var(--ease-out) both;
+}
+
+@keyframes subSettle {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 14px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
 }
 
 .identity-actions {
@@ -254,7 +362,7 @@ a {
 
 /* 3D Tab Stage */
 .tab-stage {
-  perspective: 1200px;
+  perspective: 1300px;
 }
 
 .tab-panel {
@@ -262,13 +370,13 @@ a {
 }
 
 .tab-panel.active {
-  animation: panelEnter3D 0.42s var(--ease-out) both;
+  animation: panelEnter3D 0.48s var(--ease-out) both;
 }
 
 @keyframes panelEnter3D {
   from {
     opacity: 0;
-    transform: translate3d(0, 14px, -36px) rotateX(4deg);
+    transform: translate3d(0, 18px, -48px) rotateX(6deg);
   }
   to {
     opacity: 1;
@@ -276,15 +384,89 @@ a {
   }
 }
 
-/* Subtle 3D Card Tilt */
+/* 3D Scroll-Reveal & Continuous Scroll Depth */
+.scroll-3d-item {
+  opacity: 0;
+  transform:
+    perspective(1100px)
+    translate3d(0, 26px, -60px)
+    rotateX(9deg)
+    scale(0.97);
+  transition:
+    opacity 0.65s var(--ease-out),
+    transform 0.65s var(--ease-out),
+    border-color 0.2s;
+  transition-delay: var(--stagger, 0ms);
+}
+
+.scroll-3d-item.is-visible {
+  opacity: 1;
+  transform:
+    perspective(1100px)
+    translate3d(0, var(--scroll-ty, 0px), var(--tz, 0px))
+    rotateX(calc(var(--rx, 0deg) + var(--scroll-rx, 0deg)))
+    rotateY(var(--ry, 0deg))
+    scale(1);
+}
+
+/* Kinetic Text Stagger for Cards & Titles */
+.kinetic-title {
+  display: inline-block;
+  transition: transform 0.3s var(--ease-out), color 0.2s, letter-spacing 0.3s var(--ease-out);
+}
+
+.card-3d:hover .kinetic-title {
+  color: var(--accent);
+  transform: translate3d(4px, 0, 14px);
+}
+
+.kpi-num-anim {
+  display: inline-block;
+  animation: kpiPop 0.55s var(--ease-out) both;
+}
+
+@keyframes kpiPop {
+  from {
+    opacity: 0;
+    letter-spacing: 0.08em;
+    transform: translate3d(0, 10px, -20px) rotateX(-16deg);
+  }
+  to {
+    opacity: 1;
+    letter-spacing: -0.025em;
+    transform: translate3d(0, 0, 0) rotateX(0deg);
+  }
+}
+
+/* Subtle 3D Card Tilt + Specular Sheen */
 .card-3d {
+  position: relative;
   transform-style: preserve-3d;
-  transition: transform 0.28s var(--ease-out), border-color 0.2s;
+  will-change: transform;
+  transition: transform 0.28s var(--ease-out), border-color 0.2s, box-shadow 0.28s var(--ease-out);
   transform:
     perspective(1000px)
     rotateX(var(--rx, 0deg))
     rotateY(var(--ry, 0deg))
     translateZ(var(--tz, 0px));
+}
+
+.card-3d::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(
+    circle 260px at var(--mx, 50%) var(--my, 50%),
+    rgba(228, 37, 27, 0.08),
+    transparent 70%
+  );
+  transition: opacity 0.25s ease;
+}
+
+.card-3d:hover::after {
+  opacity: 1;
 }
 
 /* Tab 01: Overview */
@@ -666,6 +848,13 @@ a {
     animation-duration: 0.001ms !important;
     transition-duration: 0.001ms !important;
   }
+  #bgPrism3d {
+    display: none;
+  }
+  .scroll-3d-item {
+    opacity: 1 !important;
+    transform: none !important;
+  }
 }
 
 /* Print Stylesheet */
@@ -681,6 +870,7 @@ a {
   }
 
   .site-header,
+  #bgPrism3d,
   .identity-bar,
   .tab-bar,
   .cv-controls,

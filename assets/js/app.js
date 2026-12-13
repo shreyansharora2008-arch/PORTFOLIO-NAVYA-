@@ -62,6 +62,10 @@
       panel.hidden = !match;
       panel.classList.toggle("active", match);
     });
+
+    if (typeof window.refreshScroll3D === "function") {
+      window.refreshScroll3D();
+    }
   }
 
   tabButtons.forEach(function (btn, idx) {
@@ -93,9 +97,9 @@
   function renderOverview() {
     var wrap = $("#overviewHighlights");
     if (!wrap) return;
-    wrap.innerHTML = D.highlights.map(function (item) {
-      return '<div class="kpi-card card-3d">' +
-        "<b>" + esc(item.value) + "</b>" +
+    wrap.innerHTML = D.highlights.map(function (item, idx) {
+      return '<div class="kpi-card card-3d scroll-3d-item" style="--stagger:' + (idx * 80) + 'ms">' +
+        '<b class="kpi-num-anim" style="animation-delay:' + (idx * 90) + 'ms">' + esc(item.value) + "</b>" +
         "<span>" + esc(item.label) + "</span>" +
       "</div>";
     }).join("");
@@ -113,13 +117,13 @@
       countEl.textContent = D.relevantExperiences.length + " Relevant Roles";
     }
 
-    grid.innerHTML = D.relevantExperiences.map(function (exp) {
-      return '<article class="exp-card card-3d">' +
+    grid.innerHTML = D.relevantExperiences.map(function (exp, idx) {
+      return '<article class="exp-card card-3d scroll-3d-item" style="--stagger:' + (idx * 70) + 'ms">' +
         '<div class="exp-top">' +
           '<span class="exp-tag">' + esc(exp.tag) + "</span>" +
           '<span class="eyebrow">' + esc(exp.period) + "</span>" +
         "</div>" +
-        "<h3>" + esc(exp.title) + "</h3>" +
+        '<h3><span class="kinetic-title">' + esc(exp.title) + "</span></h3>" +
         '<p class="exp-org">' + esc(exp.org) + "</p>" +
         '<p class="exp-rel">' + esc(exp.relevance) + "</p>" +
         '<ul class="exp-points">' +
@@ -136,10 +140,10 @@
     var grid = $("#pillarsGrid");
     if (!grid) return;
 
-    grid.innerHTML = D.delegatePillars.map(function (p) {
-      return '<article class="pillar-card card-3d">' +
-        '<div class="pillar-num">' + esc(p.num) + "</div>" +
-        "<h3>" + esc(p.title) + "</h3>" +
+    grid.innerHTML = D.delegatePillars.map(function (p, idx) {
+      return '<article class="pillar-card card-3d scroll-3d-item" style="--stagger:' + (idx * 85) + 'ms">' +
+        '<div class="pillar-num kpi-num-anim">' + esc(p.num) + "</div>" +
+        '<h3><span class="kinetic-title">' + esc(p.title) + "</span></h3>" +
         '<div class="pillar-proof">' + esc(p.proof) + "</div>" +
         "<p>" + esc(p.detail) + "</p>" +
       "</article>";
@@ -285,4 +289,7 @@
   renderExperience();
   renderPillars();
   renderCV();
+  if (typeof window.refreshScroll3D === "function") {
+    window.refreshScroll3D();
+  }
 })();
