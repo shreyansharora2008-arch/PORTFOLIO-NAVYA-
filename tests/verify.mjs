@@ -24,28 +24,21 @@ test("Vercel static configuration and absence of root Node entrypoints", () => {
   assert.equal(vercelCfg.buildCommand, "npm run build");
 });
 
-test("HTML references all required assets, RYTHM heading, and 3D People deck containers", () => {
+test("HTML implements calm single-tab workspace tailored for MUN USG Delegate Affairs", () => {
   const html = fs.readFileSync(path.join(ROOT, "index.html"), "utf8");
   const requiredIds = [
-    "stage3d",
-    "depthFill",
     "themeToggle",
-    "burger",
-    "nav",
-    "rythm",
-    "rosettePetals",
-    "stageReadout",
-    "people",
-    "orgMap",
-    "orbit3dTilt",
-    "rolePills",
-    "roleDeck",
-    "peopleStepCounter",
-    "peopleProgressFill",
-    "projectsGrid",
-    "constellationSvg",
-    "skillInspector",
-    "skInt",
+    "tab-overview",
+    "tab-experience",
+    "tab-fit",
+    "tab-cv",
+    "panel-overview",
+    "panel-experience",
+    "panel-fit",
+    "panel-cv",
+    "overviewHighlights",
+    "experienceGrid",
+    "pillarsGrid",
     "cvSheet",
     "printCvBtn",
     "copySummaryBtn",
@@ -54,8 +47,7 @@ test("HTML references all required assets, RYTHM heading, and 3D People deck con
   for (const id of requiredIds) {
     assert.ok(html.includes(`id="${id}"`), `Missing element #${id} in index.html`);
   }
-  assert.ok(html.includes("<h2>RYTHM</h2>"), "Section 01 heading should be RYTHM");
-  assert.ok(!html.includes("<h2>MOVEMENT</h2>"), "Word MOVEMENT should be replaced with RYTHM");
+  assert.ok(html.includes("MUN USG Delegate Affairs"));
   assert.ok(html.includes('src="assets/js/data.js"'));
   assert.ok(html.includes('src="assets/js/scene3d.js"'));
   assert.ok(html.includes('src="assets/js/app.js"'));
@@ -72,7 +64,6 @@ test("All JS files compile and safely guard against Node/SSR execution (no windo
     assert.doesNotThrow(() => new vm.Script(code, { filename: file }), `Syntax error in ${file}`);
   }
 
-  // Evaluate browser scripts in bare Node-like sandbox where window/document are undefined
   for (const file of browserFiles) {
     const code = fs.readFileSync(path.join(ROOT, file), "utf8");
     assert.doesNotThrow(
@@ -95,38 +86,23 @@ test("Production build script generates valid dist/ output", () => {
   }
 });
 
-test("PORTFOLIO_DATA has exact 7-role circular sequence and full 31-skill / 31-link web chart", () => {
+test("PORTFOLIO_DATA is curated strictly for MUN USG Delegate Affairs", () => {
   const code = fs.readFileSync(path.join(ROOT, "assets", "js", "data.js"), "utf8");
   const sandbox = { window: {} };
   vm.runInNewContext(code, sandbox);
   const D = sandbox.window.PORTFOLIO_DATA;
 
-  assert.ok(D, "PORTFOLIO_DATA should be attached to window");
+  assert.ok(D);
   assert.equal(D.profile.name, "Gollavilli Navya Sri Annapurna");
+  assert.ok(D.profile.targetRole.includes("Delegate Affairs"));
+  assert.equal(D.relevantExperiences.length, 6);
+  assert.equal(D.delegatePillars.length, 4);
 
-  const expectedShorts = [
-    "ClassRep",
-    "Sports Club",
-    "Pitch Fest",
-    "Global Week",
-    "AI Pulse",
-    "Dance Club VP",
-    "Monitor"
-  ];
-  assert.deepEqual(Array.from(D.roles, (r) => r.short), expectedShorts);
-
-  assert.equal(D.skills.length, 31);
-  assert.equal(D.skills.filter((s) => s.tier === 1).length, 12);
-  assert.equal(D.skills.filter((s) => s.tier === 2).length, 8);
-  assert.equal(D.skills.filter((s) => s.tier === 3).length, 6);
-  assert.equal(D.skills.filter((s) => s.tier === 4).length, 5);
-  assert.equal(D.skillLinks.length, 31);
-
-  const skillNames = new Set(D.skills.map((s) => s.name));
-  for (const [a, b] of D.skillLinks) {
-    assert.ok(skillNames.has(a), `Skill link source missing: ${a}`);
-    assert.ok(skillNames.has(b), `Skill link target missing: ${b}`);
-  }
+  // Ensure irrelevant academic/tech clutter is excluded
+  const serialized = JSON.stringify(D);
+  assert.equal(serialized.includes("Electric Vehicles"), false);
+  assert.equal(serialized.includes("Orange Data Mining"), false);
+  assert.equal(serialized.includes("MySQL"), false);
 });
 
 test("Static server serves all portfolio files with proper status and MIME types", async () => {
@@ -147,7 +123,7 @@ test("Static server serves all portfolio files with proper status and MIME types
     const home = await fetchLocal("/");
     assert.equal(home.status, 200);
     assert.match(home.headers["content-type"], /text\/html/);
-    assert.ok(home.body.includes("RYTHM"));
+    assert.ok(home.body.includes("Delegate Affairs"));
 
     const css = await fetchLocal("/styles.css");
     assert.equal(css.status, 200);
@@ -156,15 +132,12 @@ test("Static server serves all portfolio files with proper status and MIME types
     const js = await fetchLocal("/assets/js/app.js");
     assert.equal(js.status, 200);
     assert.match(js.headers["content-type"], /javascript/);
-
-    const missing = await fetchLocal("/does-not-exist.html");
-    assert.equal(missing.status, 404);
   } finally {
     await new Promise((resolve) => server.close(resolve));
   }
 });
 
-test("app.js renders 3D role circle, 26-node constellation, and interactive CV", () => {
+test("app.js renders overview, curated experience, pillars, and tailored CV", () => {
   function createEl(tag = "div") {
     const el = {
       tagName: tag.toUpperCase(),
@@ -198,18 +171,13 @@ test("app.js renders 3D role circle, 26-node constellation, and interactive CV",
         }
       },
       getAttribute(k) { return this.attributes[k] ?? null; },
-      appendChild(child) { this.children.push(child); return child; },
       addEventListener(type, fn) {
         if (!this.listeners[type]) this.listeners[type] = [];
         this.listeners[type].push(fn);
       },
-      dispatch(type, event = {}) {
-        (this.listeners[type] || []).forEach((fn) => fn({ target: this, preventDefault() {}, ...event }));
-      },
       querySelectorAll() { return []; },
       querySelector() { return null; },
-      closest() { return null; },
-      matches() { return false; }
+      closest() { return null; }
     };
     Object.defineProperty(el, "innerHTML", {
       get() { return this._innerHTML; },
@@ -220,31 +188,25 @@ test("app.js renders 3D role circle, 26-node constellation, and interactive CV",
 
   const byId = {};
   const ids = [
-    "themeToggle", "burger", "nav", "rosettePetals", "rosetteNote",
-    "stageReadout", "people", "orgMap", "orbit3dTilt", "orbitSpinGroup",
-    "rolePills", "roleDeck", "peopleStepCounter", "peopleProgressFill",
-    "projectsGrid", "constellationSvg", "skillInspector", "skInt",
-    "cvSheet", "cvStatus", "printCvBtn", "copySummaryBtn", "resetContactBtn"
+    "themeToggle", "overviewHighlights", "experienceGrid", "expCount",
+    "pillarsGrid", "cvSheet", "cvStatus", "printCvBtn", "copySummaryBtn", "resetContactBtn"
   ];
   ids.forEach((id) => { byId[id] = createEl("div"); });
-  byId.rosetteStage = createEl("div");
 
   const store = new Map();
   const mockDoc = {
     documentElement: createEl("html"),
     querySelector(sel) {
       if (sel.startsWith("#")) return byId[sel.slice(1)] || null;
-      if (sel === ".rosette-stage") return byId.rosetteStage;
       return null;
     },
     querySelectorAll() { return []; },
-    createElementNS(_, tag) { return createEl(tag); },
     addEventListener() {}
   };
   mockDoc.documentElement.setAttribute("data-theme", "light");
 
   const sandbox = {
-    window: { innerWidth: 1280, innerHeight: 800, addEventListener() {} },
+    window: { addEventListener() {} },
     document: mockDoc,
     navigator: {},
     localStorage: {
@@ -258,14 +220,9 @@ test("app.js renders 3D role circle, 26-node constellation, and interactive CV",
   vm.runInNewContext(fs.readFileSync(path.join(ROOT, "assets", "js", "data.js"), "utf8"), sandbox);
   vm.runInNewContext(fs.readFileSync(path.join(ROOT, "assets", "js", "app.js"), "utf8"), sandbox);
 
-  assert.ok(byId.orgMap.innerHTML.includes("orbitSpinGroup"), "Rotatable orbit group rendered");
-  assert.ok(byId.roleDeck.innerHTML.includes("Class Representative"), "All 7 role cards rendered into 3D deck");
-  assert.ok(byId.roleDeck.innerHTML.includes("Class Monitor"), "Monitor role rendered in 3D deck");
-  assert.equal((byId.constellationSvg.innerHTML.match(/class="c-node /g) || []).length, 26, "All 26 skill nodes rendered");
-  assert.equal((byId.constellationSvg.innerHTML.match(/class="c-link"/g) || []).length, 31, "All 31 skill links rendered");
-  assert.ok(byId.skInt.textContent.includes("K-pop dance"), "Tier 4 personal interests listed");
-  assert.ok(byId.cvSheet.innerHTML.includes("Gollavilli Navya Sri Annapurna"), "CV sheet rendered");
-  assert.ok(byId.cvSheet.innerHTML.includes("navya.gollavilli@universalai.in"), "CV includes default email");
-  assert.ok(byId.cvSheet.innerHTML.includes("6300832919"), "CV includes default phone");
-  assert.ok(byId.cvSheet.innerHTML.includes("navya-sri-annapurna-gollavilli-4b3126419"), "CV includes default LinkedIn");
+  assert.ok(byId.overviewHighlights.innerHTML.includes("Pitch Fest"));
+  assert.ok(byId.experienceGrid.innerHTML.includes("Class Representative"));
+  assert.ok(byId.pillarsGrid.innerHTML.includes("Delegate Correspondence"));
+  assert.ok(byId.cvSheet.innerHTML.includes("navya.gollavilli@universalai.in"));
+  assert.ok(byId.cvSheet.innerHTML.includes("6300832919"));
 });

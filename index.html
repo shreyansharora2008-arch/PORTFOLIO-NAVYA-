@@ -3,328 +3,129 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>Gollavilli Navya Sri Annapurna — Portfolio &amp; Interactive CV</title>
-  <meta name="description" content="Minimalist 3D interactive portfolio and CV of Gollavilli Navya Sri Annapurna — BBA student at Universal AI University. Leadership, event coordination, research, and AI.">
+  <title>Gollavilli Navya Sri Annapurna — MUN USG Delegate Affairs Portfolio</title>
+  <meta name="description" content="Focused portfolio and CV of Gollavilli Navya Sri Annapurna for MUN Under-Secretary-General, Delegate Affairs.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,400..900&family=Inter:wght@400;500;600&display=swap">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <!-- Persistent Scroll-Driven 3D Canvas Stage -->
-  <canvas id="stage3d" aria-hidden="true"></canvas>
-
-  <!-- 3D Scroll Progress Rail -->
-  <aside class="depth-rail" aria-label="Section progress">
-    <div class="depth-track"><div class="depth-fill" id="depthFill"></div></div>
-    <nav class="depth-dots" aria-label="Chapter quick links">
-      <a href="#top" data-sec="top" class="active" aria-label="Intro"><span>00</span></a>
-      <a href="#rythm" data-sec="rythm" aria-label="RYTHM"><span>01</span></a>
-      <a href="#people" data-sec="people" aria-label="People"><span>02</span></a>
-      <a href="#ideas" data-sec="ideas" aria-label="Ideas"><span>03</span></a>
-      <a href="#skills" data-sec="skills" aria-label="Capabilities"><span>04</span></a>
-      <a href="#cv" data-sec="cv" aria-label="Curriculum Vitae"><span>05</span></a>
-    </nav>
-  </aside>
-
   <!-- Minimal Sticky Header -->
   <header class="site-header">
-    <a class="brand" href="#top" aria-label="Back to top">
+    <div class="brand">
       <span class="brand-mark">GN</span>
-      <span class="brand-sub">Portfolio · 2026</span>
-    </a>
-    <button id="burger" class="icon-btn" aria-expanded="false" aria-controls="nav" aria-label="Toggle navigation">Menu</button>
-    <nav id="nav" class="main-nav" aria-label="Main navigation">
-      <a href="#rythm">RYTHM</a>
-      <a href="#people">People</a>
-      <a href="#ideas">Ideas</a>
-      <a href="#skills">Capabilities</a>
-      <a href="#cv" class="nav-cta">CV</a>
-    </nav>
+      <span class="brand-sub">Application · MUN USG Delegate Affairs</span>
+    </div>
     <div class="header-actions">
       <button id="themeToggle" class="pill-btn" aria-pressed="false" aria-label="Toggle color theme">Dark</button>
     </div>
   </header>
 
-  <main id="top">
-    <!-- 00 · HERO -->
-    <section class="hero section-3d" data-chapter="0" id="hero">
-      <div class="hero-top">
-        <span class="eyebrow">Leadership · Coordination · Strategy · AI</span>
-        <span class="eyebrow">Universal AI University · BBA 2026–28</span>
-      </div>
-
-      <div class="hero-grid">
-        <div class="hero-main">
-          <h1 class="hero-title">
-            <span class="line-mask"><span>GOLLAVILLI</span></span>
-            <span class="line-mask"><span>NAVYA SRI</span></span>
-            <span class="line-mask"><span class="accent">ANNAPURNA</span></span>
-          </h1>
-          <p class="hero-lead">
-            <strong>Creative by instinct. Structured by execution.</strong><br>
-            BBA student turning ideas into coordinated events, clear communication, and research-backed action.
+  <main class="workspace-shell">
+    <div class="container">
+      <!-- Crisp Top Identity Header -->
+      <section class="identity-bar" aria-label="Candidate overview">
+        <div class="identity-left">
+          <span class="target-pill">Application · MUN USG Delegate Affairs</span>
+          <h1 class="candidate-name">GOLLAVILLI NAVYA SRI <span class="accent">ANNAPURNA</span></h1>
+          <p class="candidate-pitch">
+            BBA (2026–2028) · Universal AI University — Organised communicator and event coordinator with direct experience in registration forms, correspondence, scheduling, and participant operations.
           </p>
-          <div class="hero-cta">
-            <a href="#cv" class="btn btn-primary">Interactive CV</a>
-            <a href="#people" class="btn btn-outline">Explore Work</a>
-          </div>
         </div>
 
-        <!-- 3D Interactive Monogram Card -->
-        <div class="hero-card-wrap">
-          <div class="card-3d hero-card" id="heroCard">
-            <div class="card-3d-inner">
-              <div class="hc-top">
-                <span class="tag-live">BBA · 2026–28</span>
-                <span class="hc-loc">Maharashtra, IN</span>
-              </div>
-              <div class="hc-metrics">
-                <div class="metric-item">
-                  <b>97.6%</b>
-                  <span>Class XII · CBSE</span>
-                </div>
-                <div class="metric-item">
-                  <b>95%</b>
-                  <span>Class X · AP Board</span>
-                </div>
-                <div class="metric-item accent">
-                  <b>≈18/20</b>
-                  <span>Annual-Day Co-ord</span>
-                </div>
-              </div>
-              <div class="hc-tags">
-                <span>AI Pulse (Former GS)</span>
-                <span>Class Rep</span>
-                <span>Pitch Fest Team</span>
-                <span>Global Week ’26</span>
+        <div class="identity-actions">
+          <button type="button" class="btn btn-primary" data-goto-tab="cv">Tailored CV</button>
+          <button type="button" class="btn btn-outline" data-goto-tab="experience">Relevant Experience</button>
+        </div>
+      </section>
+
+      <!-- Single-Tab Navigation Bar -->
+      <nav class="tab-bar" role="tablist" aria-label="Portfolio sections">
+        <button class="tab-btn active" role="tab" id="tab-overview" aria-selected="true" aria-controls="panel-overview" data-tab="overview">
+          <span class="tab-num">01</span> Overview
+        </button>
+        <button class="tab-btn" role="tab" id="tab-experience" aria-selected="false" aria-controls="panel-experience" data-tab="experience">
+          <span class="tab-num">02</span> Relevant Experience
+        </button>
+        <button class="tab-btn" role="tab" id="tab-fit" aria-selected="false" aria-controls="panel-fit" data-tab="fit">
+          <span class="tab-num">03</span> Delegate Affairs Fit
+        </button>
+        <button class="tab-btn" role="tab" id="tab-cv" aria-selected="false" aria-controls="panel-cv" data-tab="cv">
+          <span class="tab-num">04</span> Tailored CV
+        </button>
+      </nav>
+
+      <!-- Tab Panels Stage (Crisp 3D Switch Animation) -->
+      <div class="tab-stage">
+        <!-- PANEL 01: OVERVIEW -->
+        <section class="tab-panel active" id="panel-overview" role="tabpanel" aria-labelledby="tab-overview">
+          <div class="overview-grid">
+            <div class="card-3d summary-card">
+              <span class="eyebrow accent-text">Why USG Delegate Affairs</span>
+              <h2>Calm, structured participant operations.</h2>
+              <p class="clean-p">
+                Delegate Affairs requires responsive communication, clean registration tracking, and steady coordination under conference timelines. My campus roles—coordinating Pitch Fest forms &amp; scheduling, representing my cohort as Class Representative, and managing ~18/20 live annual-day cues—map directly to those responsibilities.
+              </p>
+              <div class="quick-links">
+                <a href="mailto:navya.gollavilli@universalai.in" class="contact-chip">navya.gollavilli@universalai.in</a>
+                <a href="tel:6300832919" class="contact-chip">6300832919</a>
+                <a href="https://www.linkedin.com/in/navya-sri-annapurna-gollavilli-4b3126419?utm_source=share_via&utm_content=profile&utm_medium=member_android" target="_blank" rel="noopener noreferrer" class="contact-chip">LinkedIn Profile ↗</a>
               </div>
             </div>
+
+            <div class="kpi-stack" id="overviewHighlights"></div>
           </div>
-        </div>
-      </div>
+        </section>
 
-      <div class="scroll-cue" aria-hidden="true">
-        <span class="scroll-line"></span>
-        <span class="eyebrow">Scroll to explore in 3D</span>
-      </div>
-    </section>
+        <!-- PANEL 02: RELEVANT EXPERIENCE -->
+        <section class="tab-panel" id="panel-experience" role="tabpanel" aria-labelledby="tab-experience" hidden>
+          <div class="panel-head-row">
+            <div>
+              <span class="eyebrow accent-text">Curated for MUN USG Delegate Affairs</span>
+              <h2 class="panel-title">Relevant Experience</h2>
+            </div>
+            <span class="eyebrow" id="expCount">6 Relevant Roles</span>
+          </div>
+          <div class="exp-grid" id="experienceGrid"></div>
+        </section>
 
-    <!-- Minimal Marquee Divider -->
-    <div class="ticker" aria-hidden="true">
-      <div class="ticker-track">
-        <span>LEADERSHIP ✦ EVENT OPERATIONS ✦ CREATIVITY ✦ BUSINESS &amp; AI ✦ RYTHM ✦ RESEARCH ✦ </span>
-        <span>LEADERSHIP ✦ EVENT OPERATIONS ✦ CREATIVITY ✦ BUSINESS &amp; AI ✦ RYTHM ✦ RESEARCH ✦ </span>
+        <!-- PANEL 03: DELEGATE AFFAIRS FIT -->
+        <section class="tab-panel" id="panel-fit" role="tabpanel" aria-labelledby="tab-fit" hidden>
+          <div class="panel-head-row">
+            <div>
+              <span class="eyebrow accent-text">Core Operational Pillars</span>
+              <h2 class="panel-title">Delegate Affairs Readiness</h2>
+            </div>
+          </div>
+          <div class="pillars-grid" id="pillarsGrid"></div>
+        </section>
+
+        <!-- PANEL 04: TAILORED CV -->
+        <section class="tab-panel" id="panel-cv" role="tabpanel" aria-labelledby="tab-cv" hidden>
+          <div class="cv-controls">
+            <span class="eyebrow">One-Page A4 · Tailored for MUN USG Delegate Affairs</span>
+            <div class="cv-actions">
+              <button id="printCvBtn" class="btn btn-primary">Print / Save PDF</button>
+              <button id="copySummaryBtn" class="btn btn-outline">Copy Summary</button>
+              <button id="resetContactBtn" class="btn btn-outline">Restore Contacts</button>
+            </div>
+          </div>
+          <p class="cv-hint" id="cvStatus" aria-live="polite">
+            Click Email, LinkedIn, or Phone on the sheet to edit inline — changes save automatically.
+          </p>
+          <div class="cv-stage">
+            <article class="cv-sheet" id="cvSheet" aria-label="Printable A4 Curriculum Vitae"></article>
+          </div>
+        </section>
       </div>
     </div>
-
-    <!-- 01 · RYTHM -->
-    <section id="rythm" class="section-band dark-band section-3d" data-chapter="1">
-      <div class="container">
-        <div class="chapter-head">
-          <span class="chapter-num">01</span>
-          <div>
-            <span class="eyebrow">Expression &amp; Discipline</span>
-            <h2>RYTHM</h2>
-          </div>
-        </div>
-
-        <div class="movement-grid">
-          <div class="rosette-stage card-3d">
-            <svg id="rosetteSvg" class="rosette-svg" viewBox="0 0 600 380" role="img" aria-label="18 of 20 annual-day performances coordinated">
-              <defs>
-                <linearGradient id="waveGrad" x1="0%" y1="0%" x2="100%" y2="0%">
-                  <stop offset="0%" stop-color="#E4251B" stop-opacity="0.2"/>
-                  <stop offset="50%" stop-color="#E4251B" stop-opacity="0.9"/>
-                  <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0.3"/>
-                </linearGradient>
-              </defs>
-              <path class="wave-line" d="M0 320 C 120 260, 220 370, 340 310 S 520 260, 600 320" fill="none" stroke="url(#waveGrad)" stroke-width="2"/>
-              <path class="wave-line slow" d="M0 345 C 140 295, 260 375, 400 330 S 540 295, 600 340" fill="none" stroke="rgba(255,255,255,0.22)" stroke-width="1.2"/>
-              <text x="12" y="215" class="mega-num">18</text>
-              <text x="242" y="215" class="mega-denom">/ 20</text>
-              <g id="rosettePetals" transform="translate(455 170)"></g>
-            </svg>
-            <p class="caption-subtle" id="rosetteNote">Hover or click any stroke · 18 solid strokes coordinated, 2 dashed outside scope.</p>
-          </div>
-
-          <div class="movement-copy">
-            <h3 class="bold-sub">Coordinating rhythm at scale.</h3>
-            <p class="clean-p">
-              As <strong>Vice-President of the School Dance Club</strong> (St. John’s English Medium School, Tenali), I helped coordinate approximately <strong>18 of 20</strong> annual-day performances—aligning performers, transitions, and cues.
-            </p>
-            <p class="clean-p muted">
-              Beyond coordination, K-pop dance and stage performance remain my most physical form of visual storytelling.
-            </p>
-
-            <div class="stage-controls" role="group" aria-label="Coordination phases">
-              <button class="stage-btn active" data-stage="plan" aria-pressed="true">01 Plan</button>
-              <button class="stage-btn" data-stage="coord" aria-pressed="false">02 Coordinate</button>
-              <button class="stage-btn" data-stage="perf" aria-pressed="false">03 Perform</button>
-            </div>
-            <div class="stage-readout" id="stageReadout" aria-live="polite">
-              <strong>Preparation:</strong> Scheduling rehearsals and mapping stage cues with the Dance Club team.
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 02 · PEOPLE & LEADERSHIP (Single-Page 3D Circular Scroll Showcase) -->
-    <section id="people" class="people-scroll-track" data-chapter="2">
-      <div class="people-sticky">
-        <div class="container people-sticky-inner">
-          <div class="people-header-row">
-            <div class="chapter-head people-head">
-              <span class="chapter-num">02</span>
-              <div>
-                <span class="eyebrow">Scroll Circle · Ownership &amp; Collaboration</span>
-                <h2>PEOPLE</h2>
-              </div>
-            </div>
-            <div class="people-step-meta">
-              <span class="eyebrow" id="peopleStepCounter">01 / 07 · ClassRep</span>
-              <div class="people-progress-bar" aria-hidden="true"><div class="people-progress-fill" id="peopleProgressFill"></div></div>
-            </div>
-          </div>
-
-          <div class="people-layout">
-            <!-- 3D Rotating Circular Orbit -->
-            <div class="orbit-wrap orbit-3d-stage">
-              <div class="orbit-3d-tilt" id="orbit3dTilt">
-                <svg id="orgMap" viewBox="0 0 460 460" role="group" aria-label="3D circular responsibility orbit"></svg>
-              </div>
-              <p class="orbit-caption">Scroll to rotate circle · Click any node to jump</p>
-            </div>
-
-            <!-- 3D Shifting Role Deck + Complete Details -->
-            <div class="role-inspector">
-              <div class="role-pills" id="rolePills" role="tablist" aria-label="Leadership roles sequence"></div>
-
-              <div class="role-3d-viewport">
-                <div class="role-3d-deck" id="roleDeck"></div>
-              </div>
-
-              <div class="mun-callout">
-                <span class="eyebrow accent-text">Leadership Target · MUN</span>
-                <p>Preparing to apply for <strong>Under-Secretary-General, Delegate Affairs Head</strong>—combining delegate correspondence, participant experience, and structured event administration.</p>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 03 · IDEAS & PROJECTS -->
-    <section id="ideas" class="section-band dark-band section-3d" data-chapter="3">
-      <div class="container">
-        <div class="chapter-head">
-          <span class="chapter-num">03</span>
-          <div>
-            <span class="eyebrow">Execution, Research &amp; Concept</span>
-            <h2>IDEAS</h2>
-          </div>
-        </div>
-
-        <div class="ideas-toolbar">
-          <div class="filter-group" role="group" aria-label="Filter projects">
-            <button class="chip-btn active" data-proj-filter="all" aria-pressed="true">All (6)</button>
-            <button class="chip-btn" data-proj-filter="event" aria-pressed="false">Events</button>
-            <button class="chip-btn" data-proj-filter="lead" aria-pressed="false">Leadership</button>
-            <button class="chip-btn" data-proj-filter="res" aria-pressed="false">Research</button>
-            <button class="chip-btn" data-proj-filter="ai" aria-pressed="false">AI</button>
-          </div>
-        </div>
-
-        <div class="projects-grid" id="projectsGrid"></div>
-      </div>
-    </section>
-
-    <!-- 04 · CAPABILITIES (Exact Full 26-Node Web Chart + 5 Interests) -->
-    <section id="skills" class="section-band section-3d" data-chapter="4">
-      <div class="container">
-        <div class="chapter-head">
-          <span class="chapter-num">04</span>
-          <div>
-            <span class="eyebrow">Full Capabilities Web Chart &amp; Academics</span>
-            <h2>CAPABILITIES</h2>
-          </div>
-        </div>
-
-        <p class="clean-p muted" style="max-width:66ch;margin-bottom:24px;">
-          A map of how my capabilities connect. Leadership, management, coordination and creativity sit on the outer ring, professional skills in the middle, and technical skills at the centre.
-        </p>
-
-        <div class="constellation-wrap full-web-wrap">
-          <svg id="constellationSvg" viewBox="0 0 1120 720" role="group" aria-label="Skills constellation"></svg>
-        </div>
-
-        <div class="skills-bottom-grid">
-          <div class="skill-inspector card-3d" id="skillInspector" aria-live="polite"></div>
-
-          <div class="skills-meta-col">
-            <p class="clean-p muted" id="skInt" style="margin-bottom:18px;"></p>
-            <div class="tech-summary">
-              <div class="tech-box">
-                <span class="eyebrow accent-text">Programming &amp; Databases</span>
-                <p>Python and MySQL, as academic experience</p>
-              </div>
-              <div class="tech-box">
-                <span class="eyebrow accent-text">Productivity &amp; Data Analysis</span>
-                <p>Microsoft Excel (including club records) and Orange Data Mining (academic exposure)</p>
-              </div>
-              <div class="tech-box">
-                <span class="eyebrow accent-text">AI &amp; Technology</span>
-                <p>Artificial intelligence exposure, AI applications in business and Information Practices coursework</p>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 05 · INTERACTIVE MINIMALIST CV -->
-    <section id="cv" class="section-band dark-band section-3d" data-chapter="5">
-      <div class="container">
-        <div class="chapter-head">
-          <span class="chapter-num">05</span>
-          <div>
-            <span class="eyebrow">One-Page · Focused · Printable</span>
-            <h2>CURRICULUM VITAE</h2>
-          </div>
-        </div>
-
-        <!-- Interactive CV Controls -->
-        <div class="cv-controls">
-          <div class="cv-mode-group" role="group" aria-label="Tailor CV focus">
-            <span class="eyebrow">Tailor Focus:</span>
-            <button class="chip-btn active" data-cv-focus="balanced" aria-pressed="true">Balanced</button>
-            <button class="chip-btn" data-cv-focus="leadership" aria-pressed="false">Leadership &amp; Events</button>
-            <button class="chip-btn" data-cv-focus="business" aria-pressed="false">Business &amp; Research</button>
-          </div>
-
-          <div class="cv-actions">
-            <button id="printCvBtn" class="btn btn-primary">Print / Save PDF</button>
-            <button id="copySummaryBtn" class="btn btn-outline-light">Copy Summary</button>
-            <button id="resetContactBtn" class="btn btn-outline-light">Reset Contacts</button>
-          </div>
-        </div>
-
-        <p class="cv-hint" id="cvStatus" aria-live="polite">
-          Click any dashed contact field (Email, LinkedIn, Phone) on the sheet to edit inline — saved automatically.
-        </p>
-
-        <div class="cv-stage">
-          <article class="cv-sheet" id="cvSheet" aria-label="Printable A4 Curriculum Vitae"></article>
-        </div>
-      </div>
-    </section>
   </main>
 
   <footer class="site-footer">
     <div class="container footer-inner">
-      <span>Gollavilli Navya Sri Annapurna · Portfolio &amp; CV</span>
-      <a href="#top" class="eyebrow">Back to top ↑</a>
+      <span>Gollavilli Navya Sri Annapurna · MUN USG Delegate Affairs Application</span>
+      <span>Universal AI University · BBA 2026–28</span>
     </div>
   </footer>
 
