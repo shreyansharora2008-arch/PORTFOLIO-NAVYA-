@@ -134,17 +134,16 @@
   }
 
   // --------------------------------------------------------------------------
-  // 5. Render Delegate Affairs Pillars
+  // 5. Render 4 Core Delegate Affairs Capabilities inside Overview
   // --------------------------------------------------------------------------
   function renderPillars() {
     var grid = $("#pillarsGrid");
     if (!grid) return;
 
     grid.innerHTML = D.delegatePillars.map(function (p, idx) {
-      return '<article class="pillar-card card-3d scroll-3d-item" style="--stagger:' + (idx * 85) + 'ms">' +
-        '<div class="pillar-num kpi-num-anim">' + esc(p.num) + "</div>" +
-        '<h3><span class="kinetic-title">' + esc(p.title) + "</span></h3>" +
+      return '<article class="pillar-card card-3d scroll-3d-item" style="--stagger:' + (idx * 70) + 'ms">' +
         '<div class="pillar-proof">' + esc(p.proof) + "</div>" +
+        '<h3><span class="kinetic-title">' + esc(p.title) + "</span></h3>" +
         "<p>" + esc(p.detail) + "</p>" +
       "</article>";
     }).join("");
