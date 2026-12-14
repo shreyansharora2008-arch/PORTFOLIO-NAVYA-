@@ -82,10 +82,20 @@
                 Delegate Affairs requires responsive communication, clean registration tracking, and steady coordination under conference timelines. My campus roles—coordinating Pitch Fest forms &amp; scheduling, representing my cohort as Class Representative, and managing ~18/20 live annual-day cues—map directly to those responsibilities.
               </p>
               <div class="quick-links">
-                <a href="mailto:navya.gollavilli@universalai.in" class="contact-chip">navya.gollavilli@universalai.in</a>
-                <a href="tel:6300832919" class="contact-chip">6300832919</a>
-                <a href="https://www.linkedin.com/in/navya-sri-annapurna-gollavilli-4b3126419?utm_source=share_via&utm_content=profile&utm_medium=member_android" target="_blank" rel="noopener noreferrer" class="contact-chip">LinkedIn Profile ↗</a>
+                <button type="button" class="contact-chip" id="copyEmailChip" data-copy-value="navya.gollavilli@universalai.in" data-copy-label="Email">
+                  Email: navya.gollavilli@universalai.in
+                </button>
+                <button type="button" class="contact-chip" id="copyPhoneChip" data-copy-value="6300832919" data-copy-label="Phone">
+                  Phone: 6300832919
+                </button>
+                <a href="https://www.linkedin.com/in/navya-sri-annapurna-gollavilli-4b3126419?utm_source=share_via&utm_content=profile&utm_medium=member_android" id="linkedinLink" class="contact-chip contact-link">
+                  LinkedIn Profile ↗
+                </a>
+                <button type="button" class="contact-chip" id="copyLinkedinChip" data-copy-value="https://www.linkedin.com/in/navya-sri-annapurna-gollavilli-4b3126419?utm_source=share_via&utm_content=profile&utm_medium=member_android" data-copy-label="LinkedIn URL">
+                  Copy LinkedIn
+                </button>
               </div>
+              <p class="contact-status" id="overviewContactStatus" aria-live="polite"></p>
             </div>
 
             <div class="kpi-stack" id="overviewHighlights"></div>

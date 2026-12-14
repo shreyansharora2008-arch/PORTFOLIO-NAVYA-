@@ -92,8 +92,50 @@
   });
 
   // --------------------------------------------------------------------------
-  // 3. Render Overview Highlights
+  // 3. Render Overview Highlights & Contact Copy Actions
   // --------------------------------------------------------------------------
+  function copyTextSafely(text) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      return navigator.clipboard.writeText(text).then(function () { return true; }, function () { return false; });
+    }
+    try {
+      var ta = document.createElement("textarea");
+      ta.value = text;
+      ta.setAttribute("readonly", "");
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      var ok = document.execCommand && document.execCommand("copy");
+      document.body.removeChild(ta);
+      return Promise.resolve(!!ok);
+    } catch (e) {
+      return Promise.resolve(false);
+    }
+  }
+
+  function initOverviewContacts() {
+    var statusEl = $("#overviewContactStatus");
+    $$("[data-copy-value]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        var val = btn.dataset.copyValue || "";
+        var label = btn.dataset.copyLabel || "Contact";
+        copyTextSafely(val).then(function (ok) {
+          $$("[data-copy-value]").forEach(function (b) { b.classList.remove("copied"); });
+          btn.classList.add("copied");
+          if (statusEl) {
+            statusEl.textContent = ok
+              ? label + " copied: " + val
+              : label + ": " + val;
+          }
+          setTimeout(function () {
+            btn.classList.remove("copied");
+          }, 2200);
+        });
+      });
+    });
+  }
+
   function renderOverview() {
     var wrap = $("#overviewHighlights");
     if (!wrap) return;
@@ -280,19 +322,18 @@
         "Relevant Experience: Pitch Fest Coordination (forms, docs, scheduling), Class Representative (student-faculty correspondence), Global Week 2026 Management Team, AI Pulse Former GS, Sports Club Documentation & Excel, Dance Club VP (~18/20 live acts coordinated).";
 
       var status = $("#cvStatus");
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(text).then(function () {
-          if (status) status.textContent = "Tailored summary copied to clipboard.";
-        }, function () {
-          if (status) status.textContent = "Clipboard access unavailable; use Print / Save PDF.";
-        });
-      } else if (status) {
-        status.textContent = "Clipboard API unavailable in this context.";
-      }
+      copyTextSafely(text).then(function (ok) {
+        if (status) {
+          status.textContent = ok
+            ? "Tailored summary copied to clipboard."
+            : "Clipboard access unavailable; use Print / Save PDF.";
+        }
+      });
     });
   }
 
   renderOverview();
+  initOverviewContacts();
   renderExperience();
   renderPillars();
   renderCV();
