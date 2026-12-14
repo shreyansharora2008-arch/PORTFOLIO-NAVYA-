@@ -54,6 +54,7 @@ test("HTML implements 3-tab workspace with Delegate Affairs pillars inside Overv
   assert.equal(html.includes('id="panel-fit"'), false, "Separate Delegate Affairs Fit panel must be removed");
   assert.equal(html.includes("Delegate Affairs Readiness"), false, "Delegate Affairs Readiness section heading must be removed");
   assert.equal(html.includes("Core Operational Pillars"), false, "Core Operational Pillars heading must be removed");
+  assert.equal(html.includes("Why USG Delegate Affairs"), false, "Why USG Delegate Affairs label must be removed");
   assert.ok(html.includes('<span class="target-pill">Application MUN</span>'));
   assert.ok(html.includes('src="assets/js/data.js"'));
   assert.ok(html.includes('src="assets/js/scene3d.js"'));
