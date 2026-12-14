@@ -24,17 +24,15 @@ test("Vercel static configuration and absence of root Node entrypoints", () => {
   assert.equal(vercelCfg.buildCommand, "npm run build");
 });
 
-test("HTML implements calm single-tab workspace tailored for MUN USG Delegate Affairs", () => {
+test("HTML implements 3-tab workspace with Delegate Affairs pillars inside Overview", () => {
   const html = fs.readFileSync(path.join(ROOT, "index.html"), "utf8");
   const requiredIds = [
     "themeToggle",
     "tab-overview",
     "tab-experience",
-    "tab-fit",
     "tab-cv",
     "panel-overview",
     "panel-experience",
-    "panel-fit",
     "panel-cv",
     "overviewHighlights",
     "experienceGrid",
@@ -47,6 +45,8 @@ test("HTML implements calm single-tab workspace tailored for MUN USG Delegate Af
   for (const id of requiredIds) {
     assert.ok(html.includes(`id="${id}"`), `Missing element #${id} in index.html`);
   }
+  assert.equal(html.includes('id="tab-fit"'), false, "Separate Delegate Affairs Fit tab must be removed");
+  assert.equal(html.includes('id="panel-fit"'), false, "Separate Delegate Affairs Fit panel must be removed");
   assert.ok(html.includes("MUN USG Delegate Affairs"));
   assert.ok(html.includes('src="assets/js/data.js"'));
   assert.ok(html.includes('src="assets/js/scene3d.js"'));

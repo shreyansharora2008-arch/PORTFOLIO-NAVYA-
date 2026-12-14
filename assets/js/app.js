@@ -205,7 +205,14 @@
     var profileHtml =
       '<div class="cv-section">' +
         "<h3>Application Profile</h3>" +
-        '<p style="margin:0;font-size:8.8pt;color:#262522;">' + esc(D.profile.pitch) + "</p>" +
+        '<p style="margin:0;font-size:10pt;line-height:1.52;color:#262522;">' + esc(D.profile.pitch) + "</p>" +
+      "</div>";
+
+    var kpiHtml =
+      '<div class="cv-kpis">' +
+        D.highlights.map(function (item) {
+          return "<div><b>" + esc(item.value) + "</b><span>" + esc(item.label) + "</span></div>";
+        }).join("") +
       "</div>";
 
     var sectionsHtml = D.cvSections.map(function (sec) {
@@ -224,7 +231,8 @@
       "</div>";
     }).join("");
 
-    sheet.innerHTML = headerHtml + profileHtml + sectionsHtml;
+    sheet.innerHTML = '<div class="cv-top-group">' + headerHtml + profileHtml + kpiHtml + "</div>" +
+      '<div class="cv-body-group">' + sectionsHtml + "</div>";
 
     $$(".cv-edit", sheet).forEach(function (el) {
       el.addEventListener("keydown", function (ev) {

@@ -628,7 +628,13 @@ a {
   margin-bottom: 4px;
 }
 
-/* Tab 03: Delegate Affairs Pillars */
+/* Delegate Affairs Pillars inside Overview */
+.overview-pillars-block {
+  margin-top: 32px;
+  padding-top: 26px;
+  border-top: 1px solid var(--line);
+}
+
 .pillars-grid {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
@@ -709,27 +715,30 @@ a {
   margin: 0 auto;
   background: #F7F5F0;
   color: #0B0B0B;
-  padding: 14mm 15mm;
+  padding: 12mm 14mm;
   box-shadow: 0 18px 46px rgba(0, 0, 0, 0.25);
   font-family: var(--font-sans);
-  font-size: 9.5pt;
+  font-size: 10.2pt;
   line-height: 1.44;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
 }
 
 .cv-header {
   border-bottom: 2px solid #0B0B0B;
-  padding-bottom: 10px;
-  margin-bottom: 12px;
+  padding-bottom: 9px;
+  margin-bottom: 11px;
 }
 
 .cv-header h1 {
-  font-size: 22pt;
+  font-size: 21.5pt;
   text-transform: uppercase;
   color: #0B0B0B;
 }
 
 .cv-subtitle {
-  font-size: 8.8pt;
+  font-size: 9.4pt;
   font-weight: 600;
   color: #5A5852;
   margin-top: 4px;
@@ -738,8 +747,8 @@ a {
 .cv-contacts {
   display: flex;
   flex-wrap: wrap;
-  gap: 6px 14px;
-  font-size: 8pt;
+  gap: 5px 14px;
+  font-size: 8.8pt;
   margin-top: 6px;
 }
 
@@ -768,35 +777,65 @@ a {
   color: #9A9891;
 }
 
+.cv-kpis {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  margin-bottom: 12px;
+  padding: 8px 12px;
+  background: #ECEAE5;
+  border-left: 3.5px solid #E4251B;
+}
+
+.cv-kpis b {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 14.5pt;
+  font-weight: 900;
+  color: #E4251B;
+  line-height: 1.05;
+}
+
+.cv-kpis span {
+  display: block;
+  margin-top: 2px;
+  font-size: 8.4pt;
+  color: #45433E;
+}
+
 .cv-section {
   margin-bottom: 12px;
 }
 
+.cv-section:last-child {
+  margin-bottom: 0;
+}
+
 .cv-section h3 {
   font-family: var(--font-display);
-  font-size: 8.5pt;
+  font-size: 9.4pt;
   font-weight: 800;
   letter-spacing: 0.14em;
   text-transform: uppercase;
   color: #E4251B;
-  border-bottom: 1px solid rgba(11, 11, 11, 0.22);
+  border-bottom: 1.5px solid rgba(11, 11, 11, 0.25);
   padding-bottom: 3px;
   margin-bottom: 7px;
 }
 
 .cv-row {
   display: grid;
-  grid-template-columns: 32mm 1fr;
+  grid-template-columns: 35mm 1fr;
   gap: 4mm;
-  margin-bottom: 6px;
+  margin-bottom: 6.5px;
 }
 
 .cv-row-label {
-  font-size: 8pt;
+  font-size: 8.8pt;
   font-weight: 600;
   color: #5A5852;
-  border-left: 2px solid #E4251B;
-  padding-left: 6px;
+  border-left: 2.5px solid #E4251B;
+  padding-left: 7px;
 }
 
 .cv-row-body strong {
@@ -806,12 +845,13 @@ a {
 
 .cv-org {
   color: #5A5852;
-  font-size: 8.5pt;
+  font-size: 9.2pt;
 }
 
 .cv-row-body p {
   margin: 2px 0 0;
-  font-size: 8.5pt;
+  font-size: 9.3pt;
+  line-height: 1.44;
   color: #262522;
 }
 

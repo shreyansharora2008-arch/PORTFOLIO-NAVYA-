@@ -55,17 +55,14 @@
         <button class="tab-btn" role="tab" id="tab-experience" aria-selected="false" aria-controls="panel-experience" data-tab="experience">
           <span class="tab-num">02</span> Relevant Experience
         </button>
-        <button class="tab-btn" role="tab" id="tab-fit" aria-selected="false" aria-controls="panel-fit" data-tab="fit">
-          <span class="tab-num">03</span> Delegate Affairs Fit
-        </button>
         <button class="tab-btn" role="tab" id="tab-cv" aria-selected="false" aria-controls="panel-cv" data-tab="cv">
-          <span class="tab-num">04</span> Tailored CV
+          <span class="tab-num">03</span> Tailored CV
         </button>
       </nav>
 
       <!-- Tab Panels Stage (Crisp 3D Switch Animation) -->
       <div class="tab-stage">
-        <!-- PANEL 01: OVERVIEW -->
+        <!-- PANEL 01: OVERVIEW (Includes Delegate Affairs Readiness Pillars) -->
         <section class="tab-panel active" id="panel-overview" role="tabpanel" aria-labelledby="tab-overview">
           <div class="overview-grid">
             <div class="card-3d summary-card">
@@ -83,6 +80,16 @@
 
             <div class="kpi-stack" id="overviewHighlights"></div>
           </div>
+
+          <div class="overview-pillars-block">
+            <div class="panel-head-row">
+              <div>
+                <span class="eyebrow accent-text">Core Operational Pillars</span>
+                <h2 class="panel-title">Delegate Affairs Readiness</h2>
+              </div>
+            </div>
+            <div class="pillars-grid" id="pillarsGrid"></div>
+          </div>
         </section>
 
         <!-- PANEL 02: RELEVANT EXPERIENCE -->
@@ -97,18 +104,7 @@
           <div class="exp-grid" id="experienceGrid"></div>
         </section>
 
-        <!-- PANEL 03: DELEGATE AFFAIRS FIT -->
-        <section class="tab-panel" id="panel-fit" role="tabpanel" aria-labelledby="tab-fit" hidden>
-          <div class="panel-head-row">
-            <div>
-              <span class="eyebrow accent-text">Core Operational Pillars</span>
-              <h2 class="panel-title">Delegate Affairs Readiness</h2>
-            </div>
-          </div>
-          <div class="pillars-grid" id="pillarsGrid"></div>
-        </section>
-
-        <!-- PANEL 04: TAILORED CV -->
+        <!-- PANEL 03: TAILORED CV -->
         <section class="tab-panel" id="panel-cv" role="tabpanel" aria-labelledby="tab-cv" hidden>
           <div class="cv-controls">
             <span class="eyebrow">One-Page A4 · Tailored for MUN USG Delegate Affairs</span>
