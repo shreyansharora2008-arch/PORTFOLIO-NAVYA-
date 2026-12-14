@@ -14,6 +14,7 @@
   --font-display: "Archivo", "Helvetica Neue", Arial, sans-serif;
   --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-pop: cubic-bezier(0.34, 1.56, 0.64, 1);
 }
 
 :root[data-theme="dark"] {
@@ -54,7 +55,7 @@ body {
   height: 100vh;
   z-index: 0;
   pointer-events: none;
-  opacity: 0.45;
+  opacity: 0.65;
 }
 
 .site-header, .workspace-shell, .site-footer {
@@ -158,11 +159,21 @@ a {
   align-items: center;
   justify-content: center;
   gap: 6px;
-  transition: transform 0.2s var(--ease-out), background-color 0.2s, color 0.2s, border-color 0.2s;
+  transition: transform 0.28s var(--ease-pop), box-shadow 0.25s var(--ease-out), background-color 0.2s, color 0.2s, border-color 0.2s;
 }
 
 .btn:hover, .pill-btn:hover {
-  transform: translateY(-1px);
+  transform: translate3d(0, -3px, 10px) scale(1.03);
+  box-shadow: 4px 4px 0 var(--fg);
+}
+
+.btn-primary:hover {
+  box-shadow: 4px 4px 0 var(--fg);
+}
+
+.btn:active, .pill-btn:active {
+  transform: scale(0.97);
+  box-shadow: none;
 }
 
 .pill-btn {
@@ -238,6 +249,17 @@ a {
   font-size: clamp(1.9rem, 4.2vw, 3.3rem);
   text-transform: uppercase;
   perspective: 900px;
+  transform-style: preserve-3d;
+  animation: heroFloat3D 6s ease-in-out infinite alternate;
+}
+
+@keyframes heroFloat3D {
+  0% {
+    transform: perspective(900px) rotateX(0deg) rotateY(-1.5deg);
+  }
+  100% {
+    transform: perspective(900px) rotateX(2.5deg) rotateY(1.5deg);
+  }
 }
 
 .line-mask {
@@ -318,12 +340,49 @@ a {
   gap: 10px;
 }
 
+/* 3D Perspective Moving Text Ribbon */
+.ribbon-3d {
+  perspective: 800px;
+  margin: 14px 0 6px;
+  overflow: hidden;
+}
+
+.ribbon-3d-plane {
+  border-block: 1px solid var(--line);
+  background: color-mix(in srgb, var(--surface) 82%, transparent);
+  padding: 7px 0;
+  transform: rotateX(14deg);
+  transform-origin: center center;
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+.ribbon-3d-track {
+  display: inline-block;
+  font-family: var(--font-display);
+  font-size: 0.74rem;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted);
+  animation: ribbonGlide 24s linear infinite;
+}
+
+.ribbon-3d:hover .ribbon-3d-track {
+  animation-play-state: paused;
+  color: var(--accent);
+}
+
+@keyframes ribbonGlide {
+  to { transform: translateX(-50%); }
+}
+
 /* Single-Tab Bar */
 .tab-bar {
   display: flex;
-  gap: 6px;
+  gap: 8px;
   flex-wrap: wrap;
-  padding: 16px 0 22px;
+  padding: 12px 0 22px;
 }
 
 .tab-btn {
@@ -340,18 +399,25 @@ a {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  transition: background-color 0.2s, color 0.2s, border-color 0.2s, transform 0.2s var(--ease-out);
+  transition: transform 0.28s var(--ease-pop), box-shadow 0.25s var(--ease-out), background-color 0.2s, color 0.2s, border-color 0.2s;
 }
 
 .tab-btn:hover {
   border-color: var(--fg);
-  transform: translateY(-1px);
+  transform: translate3d(0, -3px, 10px) scale(1.03);
+  box-shadow: 4px 4px 0 var(--fg);
+}
+
+.tab-btn:active {
+  transform: scale(0.97);
+  box-shadow: none;
 }
 
 .tab-btn.active {
   background: var(--accent);
   border-color: var(--accent);
   color: #FFFFFF;
+  box-shadow: 4px 4px 0 var(--fg);
 }
 
 .tab-num {
@@ -384,18 +450,19 @@ a {
   }
 }
 
-/* 3D Scroll-Reveal & Continuous Scroll Depth */
+/* 3D Scroll-Reveal, Continuous Scroll Depth & Spring Pop */
 .scroll-3d-item {
   opacity: 0;
   transform:
     perspective(1100px)
-    translate3d(0, 26px, -60px)
-    rotateX(9deg)
-    scale(0.97);
+    translate3d(0, 28px, -70px)
+    rotateX(11deg)
+    scale(0.92);
   transition:
-    opacity 0.65s var(--ease-out),
-    transform 0.65s var(--ease-out),
-    border-color 0.2s;
+    opacity 0.55s var(--ease-out),
+    transform 0.68s var(--ease-pop),
+    border-color 0.2s,
+    box-shadow 0.28s var(--ease-out);
   transition-delay: var(--stagger, 0ms);
 }
 
@@ -412,43 +479,54 @@ a {
 /* Kinetic Text Stagger for Cards & Titles */
 .kinetic-title {
   display: inline-block;
-  transition: transform 0.3s var(--ease-out), color 0.2s, letter-spacing 0.3s var(--ease-out);
+  transition: transform 0.3s var(--ease-pop), color 0.2s, letter-spacing 0.3s var(--ease-out);
 }
 
 .card-3d:hover .kinetic-title {
   color: var(--accent);
-  transform: translate3d(4px, 0, 14px);
+  transform: translate3d(4px, 0, 18px) scale(1.02);
 }
 
 .kpi-num-anim {
   display: inline-block;
-  animation: kpiPop 0.55s var(--ease-out) both;
+  animation: kpiPop 0.65s var(--ease-pop) both;
 }
 
 @keyframes kpiPop {
   from {
     opacity: 0;
     letter-spacing: 0.08em;
-    transform: translate3d(0, 10px, -20px) rotateX(-16deg);
+    transform: translate3d(0, 14px, -28px) rotateX(-20deg) scale(0.86);
   }
   to {
     opacity: 1;
     letter-spacing: -0.025em;
-    transform: translate3d(0, 0, 0) rotateX(0deg);
+    transform: translate3d(0, 0, 0) rotateX(0deg) scale(1);
   }
 }
 
-/* Subtle 3D Card Tilt + Specular Sheen */
+/* Subtle 3D Card Tilt + Specular Sheen + Pop Elevation */
 .card-3d {
   position: relative;
   transform-style: preserve-3d;
   will-change: transform;
-  transition: transform 0.28s var(--ease-out), border-color 0.2s, box-shadow 0.28s var(--ease-out);
+  transition: transform 0.32s var(--ease-pop), border-color 0.2s, box-shadow 0.28s var(--ease-out);
   transform:
     perspective(1000px)
     rotateX(var(--rx, 0deg))
     rotateY(var(--ry, 0deg))
     translateZ(var(--tz, 0px));
+}
+
+.kpi-card:hover,
+.pillar-card:hover,
+.exp-card:hover {
+  border-color: var(--fg);
+  box-shadow: 7px 7px 0 var(--accent);
+}
+
+.summary-card:hover {
+  box-shadow: 14px 14px 0 var(--accent);
 }
 
 .card-3d::after {
@@ -513,12 +591,14 @@ a {
   padding: 0.4rem 0.75rem;
   border: 1px solid var(--line);
   background: var(--bg);
-  transition: border-color 0.2s, color 0.2s;
+  transition: transform 0.25s var(--ease-pop), box-shadow 0.2s, border-color 0.2s, color 0.2s;
 }
 
 .contact-chip:hover {
   border-color: var(--accent);
   color: var(--accent);
+  transform: translate3d(0, -2px, 8px) scale(1.03);
+  box-shadow: 3px 3px 0 var(--accent);
 }
 
 .kpi-stack {
@@ -916,6 +996,7 @@ a {
   .site-header,
   #bgPrism3d,
   .identity-bar,
+  .ribbon-3d,
   .tab-bar,
   .cv-controls,
   .cv-hint,
